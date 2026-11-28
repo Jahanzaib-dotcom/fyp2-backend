@@ -27,15 +27,12 @@ TRUNCATE TABLE `User`;
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- ====================================================================================
--- 1. MASTER SERVICES
+-- 1. MASTER SERVICES (EXACTLY 3 SERVICES: Milk Delivery, Garbage Collection, Newspaper Delivery)
 -- ====================================================================================
 INSERT INTO `Service` (`service_id`, `service`) VALUES
 (1, 'Milk Delivery'),
 (2, 'Garbage Collection'),
-(3, 'Newspaper Delivery'),
-(4, 'Water Delivery'),
-(5, 'Housekeeping & Maid'),
-(6, 'Laundry & Dry Cleaning');
+(3, 'Newspaper Delivery');
 
 -- ====================================================================================
 -- 2. MASTER PRODUCTS
