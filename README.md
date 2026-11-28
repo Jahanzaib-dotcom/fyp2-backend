@@ -50,54 +50,38 @@ mysql --version
 
 ---
 
-### 2. Database Setup
+## 📦 Database Setup (All 15 Tables)
 
-1. Start your local MySQL service.
-2. Import the schema and seed data using either of the following methods:
+The system includes a 1-step database script creating the complete schema with **all 15 tables** and seed data.
 
-#### Option A: Quick One-Step Demo Setup (Recommended)
+👉 **See [DATABASE_SETUP_GUIDE.md](DATABASE_SETUP_GUIDE.md) for full ERD relationships and Workbench/phpMyAdmin visual guides.**
+
+### 1-Click Database Setup:
 ```bash
-mysql -u root -p < demo/setup.sql
+mysql -u root -p < setup_database.sql
 ```
+*(Creates the `FYP2` database, builds all 15 tables, and inserts initial seed data).*
 
-#### Option B: Clean Schema + Seeds
-```bash
-# 1. Create database and tables
-mysql -u root -p < FYP2_Clean_Simple_Schema.sql
-
-# 2. Seed demo residents and service providers
-mysql -u root -p FYP2 < seed_10_residents_9_providers.sql
-```
+### Complete 15 Tables Included:
+1. `User` — Authentication, residents & service providers
+2. `Address` — Geolocation coordinates & geofencing
+3. `Service` — Categories (Milk, Newspaper, Garbage, etc.)
+4. `ServiceProvider` — Trade profiles, service radius, and ratings
+5. `Shift` — Provider working delivery windows
+6. `Product` — Catalog items per service
+7. `ProviderPrice` — Provider custom unit prices (rate card)
+8. `ServiceRequest` — Agreement requests between resident and provider
+9. `Subscription` — Active daily delivery agreements & plan change state
+10. `Attendance` — Daily visits, doorstep handshake & volume adjustments
+11. `Payment` — Monthly billing ledger & cash/online settlement
+12. `OutOfStation` — Vacation pause and alternate neighbour delegation
+13. `Alternate` — Trusted neighbours & backup colleague contacts
+14. `Rating` — Resident 5-star feedback and reviews
+15. `Notification` — Doorstep arrivals, completions & payment alerts
 
 ---
 
-### 3. Configure Connection String
-
-Open `appsettings.json` and update the connection string with your MySQL credentials:
-
-```json
-{
-  "Logging": {
-    "LogLevel": {
-      "Default": "Information",
-      "Microsoft.AspNetCore": "Information"
-    }
-  },
-  "AllowedHosts": "*",
-  "ConnectionStrings": {
-    "DefaultConnection": "server=localhost;port=3306;database=FYP2;user=root;password=YOUR_MYSQL_PASSWORD;"
-  }
-}
-```
-
-*Alternatively, you can pass the connection string as an environment variable:*
-```bash
-export ConnectionStrings__DefaultConnection="Server=localhost;Port=3306;Database=FYP2;User ID=root;Password=YOUR_MYSQL_PASSWORD;"
-```
-
----
-
-### 4. Build and Run
+## ⚙️ Build and Run Backend
 
 Restore dependencies and start the backend server:
 
