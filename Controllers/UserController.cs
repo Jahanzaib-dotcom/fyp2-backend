@@ -72,7 +72,17 @@ namespace fyp2.Controllers
             {
                 return NotFound(new { message = $"User with ID {id} not found" });
             }
-            return Ok(user);
+            return Ok(new
+            {
+                userId = (int)user.user_id,
+                userName = (string)user.user_name,
+                userEmail = (string)user.user_email,
+                role = (string)user.role,
+                gender = (string?)user.gender,
+                contactNo = (string?)user.contact_no,
+                userImage = (string?)user.user_image,
+                alertRadiusMeters = user.alert_radius_meters != null ? (int)user.alert_radius_meters : 200
+            });
         }
 
         // ========================================================================
@@ -154,12 +164,48 @@ namespace fyp2.Controllers
 
             var updatedUser = await _userRepo.GetUserById(id);
             var updatedAddresses = addressRepo != null ? await addressRepo.GetByUserId(id) : null;
+            var primaryAddress = updatedAddresses != null ? ((IEnumerable<dynamic>)updatedAddresses).FirstOrDefault() : null;
+
+            object? userObj = null;
+            if (updatedUser != null)
+            {
+                userObj = new
+                {
+                    userId = (int)updatedUser.user_id,
+                    userName = (string)updatedUser.user_name,
+                    userEmail = (string)updatedUser.user_email,
+                    role = (string)updatedUser.role,
+                    gender = (string?)updatedUser.gender,
+                    contactNo = (string?)updatedUser.contact_no,
+                    userImage = (string?)updatedUser.user_image,
+                    alertRadiusMeters = updatedUser.alert_radius_meters != null ? (int)updatedUser.alert_radius_meters : 200
+                };
+            }
+
+            object? addressObj = null;
+            if (primaryAddress != null)
+            {
+                addressObj = new
+                {
+                    addressId = (int)primaryAddress.AddressId,
+                    userId = (int)primaryAddress.UserId,
+                    latitude = (decimal)primaryAddress.Latitude,
+                    longitude = (decimal)primaryAddress.Longitude,
+                    country = (string?)primaryAddress.Country,
+                    province = (string?)primaryAddress.Province,
+                    city = (string?)primaryAddress.City,
+                    area = (string?)primaryAddress.Area,
+                    locationType = (string?)primaryAddress.LocationType,
+                    addressLine = (string?)primaryAddress.AddressLine,
+                    createdAt = primaryAddress.CreatedAt != null ? primaryAddress.CreatedAt.ToString() : null
+                };
+            }
 
             return Ok(new
             {
                 message = "Profile updated successfully!",
-                user = updatedUser,
-                address = updatedAddresses != null ? ((IEnumerable<dynamic>)updatedAddresses).FirstOrDefault() : null
+                user = userObj,
+                address = addressObj
             });
         }
 
