@@ -1,0 +1,25 @@
+## .NET & Build artifacts
+bin/
+obj/
+*.dll
+*.pdb
+*.exe
+*.log
+
+## Visual Studio & IDE files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## OS Generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## Local environment overrides
+appsettings.Local.json
+*.local

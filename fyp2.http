@@ -1,0 +1,6 @@
+@fyp2_HostAddress = http://localhost:5298
+
+GET {{fyp2_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
